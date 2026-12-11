@@ -1,6 +1,6 @@
-# Calibrated Promises
+# The 90% That Isn't
 
-Code, results and paper for *"Calibrated Promises: Goal-Success Probabilities Are Overconfident, by How Much, and How to Fix Them"* (Shlok Sobti, 2026). **Paper:** `paper/main.pdf`.
+Code, results and paper for *"The 90% That Isn't: Why Goal-Success Probabilities Overpromise, and by Exactly How Much"* (Shlok Sobti, 2026). **Paper:** `paper/main.pdf`.
 
 **Claim.** A planning tool that states "90% chance of reaching your goal" from an estimated mean return is overconfident by an exact amount: under iid normal returns a plug-in promise of p succeeds with probability F_t(Φ⁻¹(p)/√(1+T/n)) (T = horizon, n = years of data). For any contribution schedule the factor is κ = 1 + D²/(nV) (lump sum is the worst case); choosing the best of K candidates gives E Φ(z S − √(T/n) M_K); a drifting mean adds Tτ²/σ², so the safest-looking assets carry the most overconfident promises. On 16 countries, 1871–2020, plug-in "90%" equity promises succeed on 65–83% of plans; a predictive / drift-aware correction restores most of the gap; optimised stock–bond goal plans make stated probabilities nearly uninformative (56–66% at stated 90–99%); history-based conformal recalibration over-corrects.
 
