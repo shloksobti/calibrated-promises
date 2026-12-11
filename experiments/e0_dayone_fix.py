@@ -2,8 +2,8 @@
 import sys
 import numpy as np, pandas as pd
 from scipy.stats import norm, t as tdist
-sys.path.insert(0, "src")
-from check import load, LEVELS, Z, cluster_ci
+sys.path.insert(0, "experiments")
+from e0_dayone_check import load, LEVELS, Z, cluster_ci
 
 def run(series, n, T, mode):
     rows = []

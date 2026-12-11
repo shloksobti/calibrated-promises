@@ -1,0 +1,127 @@
+T=10 OPT plugin [0.50,0.70)   N= 4169 stated=0.600 realised=0.560 [0.36,0.73] eq=0.80
+T=10 OPT plugin [0.70,0.80)   N= 2149 stated=0.750 realised=0.501 [0.33,0.68] eq=0.70
+T=10 OPT plugin [0.80,0.90)   N= 2367 stated=0.851 realised=0.504 [0.34,0.64] eq=0.64
+T=10 OPT plugin [0.90,0.95)   N= 1380 stated=0.925 realised=0.570 [0.33,0.69] eq=0.55
+T=10 OPT plugin [0.95,0.99)   N= 1694 stated=0.972 realised=0.643 [0.32,0.77] eq=0.45
+T=10 OPT plugin [0.99,1.00)   N= 1280 stated=0.997 realised=0.739 [0.43,0.85] eq=0.41
+T=10 OPT pred   [0.50,0.70)   N= 5105 stated=0.599 realised=0.551 [0.35,0.72] eq=0.78
+T=10 OPT pred   [0.70,0.80)   N= 2461 stated=0.750 realised=0.497 [0.33,0.65] eq=0.67
+T=10 OPT pred   [0.80,0.90)   N= 2444 stated=0.850 realised=0.541 [0.33,0.66] eq=0.58
+T=10 OPT pred   [0.90,0.95)   N= 1341 stated=0.926 realised=0.629 [0.31,0.75] eq=0.47
+T=10 OPT pred   [0.95,0.99)   N= 1244 stated=0.970 realised=0.711 [0.37,0.82] eq=0.41
+T=10 OPT pred   [0.99,1.00)   N=  444 stated=0.996 realised=0.770 [0.25,0.88] eq=0.41
+T=10 FIX plugin [0.50,0.70)   N= 3679 stated=0.601 realised=0.545 [0.34,0.72] eq=0.60
+T=10 FIX plugin [0.70,0.80)   N= 1974 stated=0.750 realised=0.535 [0.35,0.68] eq=0.60
+T=10 FIX plugin [0.80,0.90)   N= 2186 stated=0.851 realised=0.594 [0.39,0.69] eq=0.60
+T=10 FIX plugin [0.90,0.95)   N= 1255 stated=0.925 realised=0.646 [0.38,0.74] eq=0.60
+T=10 FIX plugin [0.95,0.99)   N= 1177 stated=0.971 realised=0.669 [0.40,0.77] eq=0.60
+T=10 FIX plugin [0.99,1.00)   N=  637 stated=0.996 realised=0.710 [0.33,0.83] eq=0.60
+T=10 FIX pred   [0.50,0.70)   N= 4535 stated=0.601 realised=0.542 [0.34,0.71] eq=0.60
+T=10 FIX pred   [0.70,0.80)   N= 2253 stated=0.750 realised=0.560 [0.38,0.67] eq=0.60
+T=10 FIX pred   [0.80,0.90)   N= 2247 stated=0.849 realised=0.627 [0.40,0.72] eq=0.60
+T=10 FIX pred   [0.90,0.95)   N= 1003 stated=0.925 realised=0.668 [0.38,0.78] eq=0.60
+T=10 FIX pred   [0.95,0.99)   N=  673 stated=0.970 realised=0.672 [0.39,0.80] eq=0.60
+T=10 FIX pred   [0.99,1.00)   N=  197 stated=0.996 realised=0.807 [0.37,0.95] eq=0.60
+T=20 OPT plugin [0.50,0.70)   N= 2894 stated=0.601 realised=0.589 [0.37,0.75] eq=0.83
+T=20 OPT plugin [0.70,0.80)   N= 1517 stated=0.751 realised=0.564 [0.34,0.71] eq=0.78
+T=20 OPT plugin [0.80,0.90)   N= 1772 stated=0.852 realised=0.577 [0.35,0.71] eq=0.74
+T=20 OPT plugin [0.90,0.95)   N= 1155 stated=0.926 realised=0.593 [0.37,0.71] eq=0.72
+T=20 OPT plugin [0.95,0.99)   N= 1520 stated=0.972 realised=0.543 [0.30,0.64] eq=0.65
+T=20 OPT plugin [0.99,1.00)   N= 2153 stated=0.998 realised=0.501 [0.22,0.72] eq=0.52
+T=20 OPT pred   [0.50,0.70)   N= 3999 stated=0.599 realised=0.583 [0.36,0.74] eq=0.82
+T=20 OPT pred   [0.70,0.80)   N= 1939 stated=0.750 realised=0.572 [0.34,0.71] eq=0.75
+T=20 OPT pred   [0.80,0.90)   N= 2024 stated=0.851 realised=0.575 [0.33,0.69] eq=0.70
+T=20 OPT pred   [0.90,0.95)   N= 1097 stated=0.925 realised=0.541 [0.30,0.64] eq=0.64
+T=20 OPT pred   [0.95,0.99)   N= 1159 stated=0.972 realised=0.526 [0.23,0.72] eq=0.55
+T=20 OPT pred   [0.99,1.00)   N=  793 stated=0.997 realised=0.455 [0.17,0.67] eq=0.45
+T=20 FIX plugin [0.50,0.70)   N= 2442 stated=0.600 realised=0.572 [0.35,0.75] eq=0.60
+T=20 FIX plugin [0.70,0.80)   N= 1275 stated=0.751 realised=0.605 [0.41,0.75] eq=0.60
+T=20 FIX plugin [0.80,0.90)   N= 1481 stated=0.851 realised=0.633 [0.44,0.74] eq=0.60
+T=20 FIX plugin [0.90,0.95)   N=  972 stated=0.926 realised=0.644 [0.44,0.74] eq=0.60
+T=20 FIX plugin [0.95,0.99)   N= 1289 stated=0.972 realised=0.620 [0.37,0.72] eq=0.60
+T=20 FIX plugin [0.99,1.00)   N= 1490 stated=0.998 realised=0.552 [0.25,0.78] eq=0.60
+T=20 FIX pred   [0.50,0.70)   N= 3377 stated=0.598 realised=0.583 [0.37,0.75] eq=0.60
+T=20 FIX pred   [0.70,0.80)   N= 1628 stated=0.750 realised=0.625 [0.42,0.75] eq=0.60
+T=20 FIX pred   [0.80,0.90)   N= 1694 stated=0.851 realised=0.642 [0.42,0.74] eq=0.60
+T=20 FIX pred   [0.90,0.95)   N=  918 stated=0.925 realised=0.603 [0.34,0.71] eq=0.60
+T=20 FIX pred   [0.95,0.99)   N=  899 stated=0.971 realised=0.577 [0.27,0.79] eq=0.60
+T=20 FIX pred   [0.99,1.00)   N=  433 stated=0.996 realised=0.483 [0.13,0.64] eq=0.60
+T=30 OPT plugin [0.50,0.70)   N= 2157 stated=0.600 realised=0.612 [0.37,0.72] eq=0.85
+T=30 OPT plugin [0.70,0.80)   N= 1157 stated=0.751 realised=0.599 [0.31,0.72] eq=0.80
+T=30 OPT plugin [0.80,0.90)   N= 1360 stated=0.852 realised=0.585 [0.33,0.72] eq=0.78
+T=30 OPT plugin [0.90,0.95)   N=  946 stated=0.927 realised=0.582 [0.31,0.75] eq=0.76
+T=30 OPT plugin [0.95,0.99)   N= 1310 stated=0.973 realised=0.583 [0.34,0.76] eq=0.73
+T=30 OPT plugin [0.99,1.00)   N= 2313 stated=0.998 realised=0.415 [0.25,0.71] eq=0.57
+T=30 OPT pred   [0.50,0.70)   N= 3318 stated=0.599 realised=0.607 [0.35,0.72] eq=0.83
+T=30 OPT pred   [0.70,0.80)   N= 1569 stated=0.750 realised=0.584 [0.32,0.72] eq=0.78
+T=30 OPT pred   [0.80,0.90)   N= 1660 stated=0.850 realised=0.590 [0.34,0.76] eq=0.75
+T=30 OPT pred   [0.90,0.95)   N=  892 stated=0.925 realised=0.538 [0.32,0.74] eq=0.70
+T=30 OPT pred   [0.95,0.99)   N=  964 stated=0.972 realised=0.473 [0.28,0.68] eq=0.60
+T=30 OPT pred   [0.99,1.00)   N=  840 stated=0.997 realised=0.282 [0.13,0.64] eq=0.45
+T=30 FIX plugin [0.50,0.70)   N= 1789 stated=0.600 realised=0.587 [0.31,0.70] eq=0.60
+T=30 FIX plugin [0.70,0.80)   N=  952 stated=0.751 realised=0.590 [0.32,0.73] eq=0.60
+T=30 FIX plugin [0.80,0.90)   N= 1098 stated=0.853 realised=0.623 [0.38,0.78] eq=0.60
+T=30 FIX plugin [0.90,0.95)   N=  753 stated=0.926 realised=0.622 [0.41,0.79] eq=0.60
+T=30 FIX plugin [0.95,0.99)   N= 1037 stated=0.973 realised=0.616 [0.43,0.78] eq=0.60
+T=30 FIX plugin [0.99,1.00)   N= 1627 stated=0.998 realised=0.521 [0.32,0.77] eq=0.60
+T=30 FIX pred   [0.50,0.70)   N= 2744 stated=0.598 realised=0.588 [0.32,0.70] eq=0.60
+T=30 FIX pred   [0.70,0.80)   N= 1276 stated=0.750 realised=0.624 [0.38,0.79] eq=0.60
+T=30 FIX pred   [0.80,0.90)   N= 1302 stated=0.851 realised=0.619 [0.42,0.79] eq=0.60
+T=30 FIX pred   [0.90,0.95)   N=  694 stated=0.925 realised=0.602 [0.41,0.78] eq=0.60
+T=30 FIX pred   [0.95,0.99)   N=  756 stated=0.972 realised=0.544 [0.33,0.78] eq=0.60
+T=30 FIX pred   [0.99,1.00)   N=  484 stated=0.996 realised=0.426 [0.23,0.66] eq=0.60
+T=10 OPT: stated in [0.90,0.99) mean 0.951 -> realised 0.610  (pred-stated mean 0.907) N=3074
+T=10 FIX: stated in [0.90,0.99) mean 0.948 -> realised 0.657  (pred-stated mean 0.902) N=2432
+T=20 OPT: stated in [0.90,0.99) mean 0.952 -> realised 0.564  (pred-stated mean 0.878) N=2675
+T=20 FIX: stated in [0.90,0.99) mean 0.952 -> realised 0.630  (pred-stated mean 0.878) N=2261
+T=30 OPT: stated in [0.90,0.99) mean 0.954 -> realised 0.583  (pred-stated mean 0.855) N=2256
+T=30 FIX: stated in [0.90,0.99) mean 0.954 -> realised 0.618  (pred-stated mean 0.855) N=1790
+                   sample  T tool stated_by   bin    N  stated  realised    lo    hi
+                      all 10  OPT    plugin 0.90+ 3074   0.951     0.610 0.329 0.719
+                      all 10  OPT      pred 0.90+ 2585   0.947     0.668 0.350 0.802
+                      all 10  FIX    plugin 0.90+ 2432   0.948     0.657 0.404 0.758
+                      all 10  FIX      pred 0.90+ 1676   0.943     0.669 0.395 0.792
+                      all 20  OPT    plugin 0.90+ 2675   0.952     0.564 0.322 0.676
+                      all 20  OPT      pred 0.90+ 2256   0.949     0.534 0.278 0.662
+                      all 20  FIX    plugin 0.90+ 2261   0.952     0.630 0.403 0.728
+                      all 20  FIX      pred 0.90+ 1817   0.948     0.591 0.312 0.732
+                      all 30  OPT    plugin 0.90+ 2256   0.954     0.583 0.338 0.762
+                      all 30  OPT      pred 0.90+ 1856   0.949     0.504 0.336 0.730
+                      all 30  FIX    plugin 0.90+ 1790   0.954     0.618 0.436 0.791
+                      all 30  FIX      pred 0.90+ 1450   0.949     0.572 0.370 0.779
+               ex_Germany 10  OPT    plugin 0.90+ 2981   0.951     0.617 0.326 0.738
+               ex_Germany 10  OPT      pred 0.90+ 2478   0.947     0.676 0.339 0.793
+               ex_Germany 10  FIX    plugin 0.90+ 2342   0.947     0.664 0.409 0.759
+               ex_Germany 10  FIX      pred 0.90+ 1566   0.942     0.673 0.421 0.782
+               ex_Germany 20  OPT    plugin 0.90+ 2596   0.952     0.581 0.367 0.691
+               ex_Germany 20  OPT      pred 0.90+ 2153   0.949     0.557 0.316 0.684
+               ex_Germany 20  FIX    plugin 0.90+ 2198   0.952     0.642 0.438 0.748
+               ex_Germany 20  FIX      pred 0.90+ 1712   0.948     0.613 0.356 0.757
+               ex_Germany 30  OPT    plugin 0.90+ 2196   0.953     0.599 0.344 0.781
+               ex_Germany 30  OPT      pred 0.90+ 1759   0.949     0.532 0.336 0.752
+               ex_Germany 30  FIX    plugin 0.90+ 1739   0.954     0.637 0.449 0.809
+               ex_Germany 30  FIX      pred 0.90+ 1359   0.948     0.610 0.387 0.817
+              start>=1946 10  OPT    plugin 0.90+ 2049   0.950     0.724 0.357 0.830
+              start>=1946 10  OPT      pred 0.90+ 1570   0.945     0.804 0.362 0.880
+              start>=1946 10  FIX    plugin 0.90+ 1523   0.945     0.740 0.380 0.832
+              start>=1946 10  FIX      pred 0.90+  858   0.937     0.756 0.431 0.864
+              start>=1946 20  OPT    plugin 0.90+ 1678   0.951     0.716 0.615 0.800
+              start>=1946 20  OPT      pred 0.90+ 1165   0.945     0.740 0.658 0.809
+              start>=1946 20  FIX    plugin 0.90+ 1293   0.951     0.759 0.655 0.837
+              start>=1946 20  FIX      pred 0.90+  861   0.944     0.804 0.682 0.871
+              start>=1946 30  OPT    plugin 0.90+ 1305   0.952     0.802 0.645 0.896
+              start>=1946 30  OPT      pred 0.90+  740   0.942     0.769 0.596 0.932
+              start>=1946 30  FIX    plugin 0.90+  852   0.951     0.829 0.665 0.931
+              start>=1946 30  FIX      pred 0.90+  452   0.941     0.816 0.578 0.948
+start>=1946_ex_war_losers 10  OPT    plugin 0.90+ 1768   0.950     0.732 0.329 0.838
+start>=1946_ex_war_losers 10  OPT      pred 0.90+ 1366   0.945     0.808 0.403 0.881
+start>=1946_ex_war_losers 10  FIX    plugin 0.90+ 1370   0.946     0.762 0.362 0.855
+start>=1946_ex_war_losers 10  FIX      pred 0.90+  798   0.937     0.767 0.398 0.858
+start>=1946_ex_war_losers 20  OPT    plugin 0.90+ 1459   0.951     0.734 0.613 0.831
+start>=1946_ex_war_losers 20  OPT      pred 0.90+  986   0.945     0.735 0.631 0.814
+start>=1946_ex_war_losers 20  FIX    plugin 0.90+ 1098   0.951     0.770 0.646 0.854
+start>=1946_ex_war_losers 20  FIX      pred 0.90+  737   0.944     0.791 0.651 0.875
+start>=1946_ex_war_losers 30  OPT    plugin 0.90+ 1164   0.952     0.840 0.701 0.930
+start>=1946_ex_war_losers 30  OPT      pred 0.90+  590   0.942     0.819 0.569 0.956
+start>=1946_ex_war_losers 30  FIX    plugin 0.90+  735   0.950     0.859 0.684 0.960
+start>=1946_ex_war_losers 30  FIX      pred 0.90+  347   0.940     0.801 0.537 0.971

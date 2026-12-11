@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,microtype,xcolor,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\muh}{\hat\mu}
+\newcommand{\sigh}{\hat\sigma}
+
+\title{Calibrated Promises:\\Goal-Success Probabilities Are Overconfident,\\by How Much, and How to Fix Them}
+\author{Shlok Sobti\\Invsify Technologies\\\texttt{shlok@invsify.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Financial-planning tools tell savers that they have, say, a ``90\% chance'' of reaching a goal. These numbers are computed by plugging an estimated mean return into a Monte Carlo or closed-form model. We show that such promises are systematically overconfident, give the exact size of the error, and test it on 150 years of data from 16 countries. Under i.i.d.\ normal log returns, a lump-sum plan stated at probability $p$ succeeds with probability exactly $F_{t,n-1}\big(\Phi^{-1}(p)/\sqrt{1+T/n}\big)$, where $T$ is the horizon and $n$ the years of data used for estimation. A ``90\%'' promise for a 20-year goal estimated from 20 years of data is really 81\%. For any schedule of contributions the inflation factor is $\kappa=1+D^2/(nV)$, where $D$ and $V$ are the sum and the sum of squares of the plan's exposure weights; by Cauchy--Schwarz the lump sum is the worst case. When a tool chooses among $K$ candidate portfolios by their stated probability, the promise decays further as $\E\,\Phi(z_pS-\sqrt{T/n}\,M_K)$ with $M_K$ the maximum of $K$ normals: the best of 5 equally good candidates turns ``90\%'' into 54\%. If the mean drifts between the estimation window and the horizon with variance $\tau^2$, $\kappa$ gains a term $T\tau^2/\sigma^2$, which predicts that the \emph{safest-looking} assets carry the most overconfident promises.
+
+On real equity returns for 16 countries (1871--2020), plug-in promises stated at 90\% succeed on 65--83\% of plans. A parameter-uncertainty (predictive) correction lifts this to 81--86\%. A drift-aware predictive with one pooled parameter estimated in real time reaches 86--95\%. For a fixed 20-year horizon, stated 90\% succeeds 83\% of the time for equities, 82\% for 60/40, 77\% for government bonds and 74\% for bills, ordered as the drift term predicts; the drift-aware correction restores 92--98\%. When goal-based tools optimise the stock--bond mix, stated probabilities become almost uninformative: plans stated at 90--99\% succeed on 56--66\% of plans (73--86\% after 1945 outside Germany, Japan and Italy). Recalibrating on earlier plans' outcomes, a conformal approach, over-corrects (up to 99--100\% realised at stated 90\%), because the calibration pool comes from a different era. If a quarter of savers quit their monthly SIP after a crash year, even honest 90\% promises fall to 65--72\%. For an Indian saver with 20 years of data, a truly 90\%-likely 20-year goal requires about twice the savings of the plug-in plan, and ``12\% a year'' calculators were met in only 64--81\% of historical windows. Code and data are public.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+Goal-based planning has become the default interface of retail investing. A saver enters a target (a house deposit in 10 years, retirement in 30), and the tool returns a number such as ``you have an 87\% chance of reaching your goal'', usually alongside a recommended contribution or portfolio. Robo-advisers, bank apps and the planning software used by human advisers all produce such numbers. In India, where tens of millions of savers invest through monthly systematic investment plans (SIPs), online calculators routinely project goals at an assumed 12\% annual return.
+
+These numbers are forecasts, so they can be checked: among all plans stated at 90\%, about 90\% should succeed. Almost nobody checks, and there is a simple reason to expect failure. The tool's probability is computed by treating an \emph{estimated} mean return as the truth. The error in the estimate $\muh$ is multiplied by the horizon $T$ when wealth is compounded, while the return noise the tool does account for grows only with $\sqrt T$. For long horizons the neglected error is as large as the modelled one.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{An exact calibration law (Proposition~\ref{prop:exact}).} Under i.i.d.\ normal log returns, a plug-in promise of $p$ for a lump-sum goal succeeds with probability exactly $F_{t,n-1}(z_p/\sqrt{1+T/n})$. Only the ratio $T/n$ matters, and sampling at a higher frequency does not help \citep{merton1980estimating}. The Student-$t$ predictive with inflation factor $1+T/n$ is exactly calibrated (Corollary~\ref{cor:pred}).
+\item \textbf{Any contribution schedule (Proposition~\ref{prop:duration}).} The inflation factor generalises to $\kappa=1+D^2/(nV)$, where $D$ and $V$ are the sum and the sum of squares of the plan's exposure weights. Lump sums are the worst case; an equal-contribution SIP has $\kappa\approx1+3T/(4n)$.
+\item \textbf{The optimiser's curse in goal-based allocation (Proposition~\ref{prop:select}).} When the tool picks the best-looking of $K$ candidates, the promise decays like $\Phi(z_p-\sqrt{2T\ln K/n})$.
+\item \textbf{Drift (Proposition~\ref{prop:drift}).} If the mean changes between estimation and horizon, $\kappa$ gains $T\tau^2/\sigma^2$. Because this term is divided by $\sigma^2$, low-volatility assets give the most overconfident promises.
+\item \textbf{Evidence.} We confirm the laws in simulation (E1) and test them on 16 countries over 1871--2020 with dependence-robust inference: equities with lump sums and SIPs (E2), four asset classes (E3), and goal-based stock--bond optimisation (E4). We then quantify the behaviour gap from savers who stop contributing (E5) and apply the results to India (E6).
+\item \textbf{Remedies, and one that fails.} A predictive correction and a drift-aware predictive with one pooled, real-time parameter remove most of the overconfidence. Conformal recalibration on earlier plans' outcomes, which looks principled, over-corrects because history is not exchangeable across eras.
+\end{enumerate}
+
+\paragraph{What is and is not new.} That estimation risk compounds with the horizon is old. \citet{blume1974unbiased} and \citet{jacquier2003geometric,jacquier2005optimal} show that compounding an estimated mean biases forecasts of expected wealth by a term of order $T/n$. \citet{pastor2012stocks} show that parameter uncertainty makes the predictive variance of long-horizon returns grow faster than linearly. \citet{barberis2000investing}, \citet{klein1976effect} and \citet{kan2007optimal} study portfolio choice under estimation risk, and \citet{michaud1989markowitz} and \citet{smith2006optimizer} the curse of optimising noisy estimates. Practitioners have measured that Monte Carlo planning results deviate from realised outcomes \citep{kitcesmonte}. What we add: (i) closed-form calibration laws for the probability statements that tools actually show, including the exposure-duration generalisation, the selection law and the drift term; (ii) a large historical test of calibration with real-time corrections and dependence-robust inference; (iii) the finding that the overconfidence is worst for the safest-looking portfolios, and that goal-based optimisation makes stated probabilities nearly uninformative; and (iv) a negative result for history-based conformal recalibration. To our knowledge none of these has appeared before.
+
+%======================================================================
+\section{Setup}
+%======================================================================
+Let $r_t$ be annual real log returns. A planner observes the last $n$ years $X_1,\dots,X_n$ and plans over the next $T$ years $Y_1,\dots,Y_T$. Write $\muh=\bar X$, $\sigh^2=\frac{1}{n-1}\sum(X_i-\bar X)^2$, $S_T=\sum_{u=1}^T Y_u$ and $z_p=\Phi^{-1}(p)$.
+
+\paragraph{Plans.} A \emph{lump-sum} plan invests 1 now; it succeeds if $S_T\ge \log G$ for a goal multiple $G$. A \emph{contribution} plan pays $c_t\ge0$ at the start of year $t=0,\dots,T-1$; terminal wealth is $W_T=\sum_t c_t\exp(\sum_{u>t} Y_u)$, writing years $1,\dots,T$. An equal-contribution plan ($c_t=1$) is an annual SIP.
+
+\paragraph{Promises.} A planner with predictive distribution $F$ for the goal metric who states success probability $p$ sets the goal at $F^{-1}(1-p)$, or equivalently reports $p=1-F(\text{goal})$. The plan then succeeds iff the probability integral transform $U=F(\text{outcome})$ exceeds $1-p$. Promises at \emph{every} level are calibrated iff $U\sim\mathrm{Unif}(0,1)$ \citep{dawid1984present,gneiting2007probabilistic}. Our experiments therefore reduce every plan to its $U$.
+
+The \emph{plug-in} planner uses $F=$ the distribution of the goal metric when $r_t\sim N(\muh,\sigh^2)$ i.i.d., the textbook Monte Carlo. For a lump sum, its promise for goal $g=\log G$ is $\Phi\big((\muh T-g)/(\sigh\sqrt T)\big)$.
+
+%======================================================================
+\section{Theory}
+%======================================================================
+\begin{proposition}[Exact calibration law]\label{prop:exact}
+Let $X_1,\dots,X_n,Y_1,\dots,Y_T$ be i.i.d.\ $N(\mu,\sigma^2)$. A plug-in lump-sum promise of $p$, i.e.\ the goal $g_p=\muh T-z_p\sigh\sqrt T$, succeeds with probability
+\[
+\Prob(S_T\ge g_p)=F_{t,n-1}\!\left(\frac{z_p}{\sqrt{1+T/n}}\right),
+\]
+where $F_{t,n-1}$ is the Student-$t$ CDF with $n-1$ degrees of freedom. With $\sigma$ known, the right side is $\Phi(z_p/\sqrt{1+T/n})$.
+\end{proposition}
+\begin{proof}
+$S_T-\muh T=(S_T-\mu T)-T(\muh-\mu)$ is the difference of independent $N(0,\sigma^2T)$ and $N(0,\sigma^2T^2/n)$ variables, so it is $N(0,\sigma^2T(1+T/n))$. It depends only on $\muh$ and the future, so it is independent of $\sigh$ (standard normal theory). Hence $R=(S_T-\muh T)/(\sigh\sqrt{T(1+T/n)})\sim t_{n-1}$. The event $S_T\ge g_p$ is $R\ge -z_p/\sqrt{1+T/n}$, and $t$ is symmetric.
+\end{proof}
+
+\begin{corollary}[Honest promises]\label{cor:pred}
+Under the same model, the goal $g^\star_p=\muh T-t_{n-1,p}\,\sigh\sqrt{T(1+T/n)}$ succeeds with probability exactly $p$ for every $(\mu,\sigma)$. This is the Bayesian predictive under the prior $\pi(\mu,\sigma)\propto1/\sigma$.
+\end{corollary}
+
+Three consequences frame everything that follows.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{The error is one-sided in the region that matters.} For $p>\tfrac12$ the realised rate is below $p$, and for $p<\tfrac12$ it is above $p$: plug-in promises are too extreme in both directions. The median is unbiased.
+\item \emph{It depends on $T/n$, not on data volume.} Monthly or daily data shrink $\Var(\muh)$ only through the calendar span \citep{merton1980estimating}, so $n$ is the number of \emph{years}. With $T=n=20$, a ``90\%'' promise is worth 81\%, and a ``95\%'' promise 87\%. As $T/n\to\infty$, every promise tends to a coin flip.
+\item \emph{The honest goal is much lower.} The plug-in and honest goals differ in log terms by $\sigh\sqrt T\,(t_{n-1,p}\sqrt{1+T/n}-z_p)$. With $\sigma=0.18$, $n=T=20$ and $p=0.9$, the honest goal is 38\% lower, so the saver needs about 60\% more savings to be genuinely 90\% sure.
+\end{itemize}
+
+\paragraph{Contribution plans.} Let $a_u$ be the share of (median) terminal wealth exposed to year $u$'s return, i.e.\ contributed before year $u$:
+\[
+a_u=\frac{\sum_{t<u}c_t\,e^{\mu(T-t)}}{\sum_{t}c_t\,e^{\mu(T-t)}},\qquad D=\sum_{u=1}^T a_u,\qquad V=\sum_{u=1}^T a_u^2 .
+\]
+$D$ is a duration: the sensitivity of $\log W_T$ to a shift in the mean.
+
+\begin{proposition}[Exposure duration]\label{prop:duration}
+To first order in the return shocks, the plug-in promise of $p$ for a contribution plan succeeds with probability $F_{t,n-1}(z_p/\sqrt{\kappa})$, where
+\[
+\kappa=1+\frac{D^2}{nV}\;\le\;1+\frac{T}{n},
+\]
+with equality iff all $a_u$ are equal (a lump sum). For an equal-contribution plan at $\mu=0$, $\kappa=1+\frac{3T(T+1)}{2n(2T+1)}\approx1+\frac{3T}{4n}$.
+\end{proposition}
+\begin{proof}
+Linearise $\log W_T$ around $Y_u\equiv\mu$: $\log W_T\approx\ell(\mu)+\sum_u a_u(Y_u-\mu)$, with $\partial\ell/\partial\mu=D$. The plug-in centre is $\ell(\muh)\approx\ell(\mu)+D(\muh-\mu)$ and its spread is $\sigh^2 V$. Hence $\log W_T-\ell(\muh)\approx\sum_u a_u(Y_u-\mu)-D(\muh-\mu)$, which has variance $\sigma^2(V+D^2/n)$ and is independent of $\sigh$. The argument of Proposition~\ref{prop:exact} then applies with $1+T/n$ replaced by $1+D^2/(nV)$. Cauchy--Schwarz gives $D^2=(\sum a_u)^2\le T\sum a_u^2=TV$. For $a_u=u/T$, $D=(T+1)/2$ and $V=(T+1)(2T+1)/(6T)$.
+\end{proof}
+
+\paragraph{Choosing among candidates.} Goal-based tools often recommend the portfolio, fund or glide path that \emph{maximises} the stated probability. The winner's estimated mean is then biased upwards.
+
+\begin{proposition}[Optimiser's curse for promises]\label{prop:select}
+Let $K$ candidates have independent i.i.d.\ $N(\mu,\sigma^2)$ returns. The tool selects the candidate with the highest $\muh_k$ and states its plug-in promise. Then the promise of $p$ succeeds with probability
+\[
+\E\big[\Phi\big(z_pS-\sqrt{T/n}\,M_K\big)\big],\qquad M_K=\max_{k\le K}Z_k,\quad S=\sigh/\sigma\sim\sqrt{\chi^2_{n-1}/(n-1)},
+\]
+with $Z_k$ i.i.d.\ $N(0,1)$ independent of $S$. Since $M_K=\sqrt{2\ln K}(1+o_p(1))$, the realised rate behaves like $\Phi(z_p-\sqrt{2T\ln K/n})$ and tends to $0$ for fixed $p$ as $K$ grows.
+\end{proposition}
+\begin{proof}
+For the selected $k^\star$, $\muh_{k^\star}-\mu=\sigma M_K/\sqrt n$, while its future sum $S_T\sim N(\mu T,\sigma^2T)$ and its $\sigh_{k^\star}$ are independent of the ranking (normal sample means are independent of sample variances). Success means $S_T\ge\muh_{k^\star}T-z_p\sigh_{k^\star}\sqrt T$, i.e.\ $Z\ge -z_pS+\sqrt{T/n}\,M_K$ with $Z\sim N(0,1)$. Condition on $(M_K,S)$.
+\end{proof}
+Equal true means are the worst case for a fixed $K$; with real differences the bias is smaller. Correlated candidates (portfolios on a grid) behave like a smaller effective $K$.
+
+\paragraph{Drift.} Returns are not identically distributed over a century: wars, inflation regimes and changes in valuation move the mean.
+
+\begin{proposition}[Drift inflation]\label{prop:drift}
+Suppose the future mean is $\mu+\delta$ with $\delta\sim N(0,\tau^2)$ independent of everything else, and $\sigma$ is known. Then the plug-in lump-sum promise of $p$ succeeds with probability $\Phi(z_p/\sqrt{\kappa})$, where
+\[
+\kappa=1+\frac{T}{n}+\frac{T\tau^2}{\sigma^2}.
+\]
+The drift-aware predictive with this $\kappa$ (and $t_{n-1}$ quantiles) is calibrated. Moreover $\tau^2=\E[(m_f-m_p)^2]-\sigma^2(1/T+1/n)$, where $m_p$ and $m_f$ are the past and future mean returns, which gives a moment estimator from completed plans.
+\end{proposition}
+\begin{proof}
+$S_T-\muh T=(S_T-(\mu+\delta)T)+T\delta-T(\muh-\mu)$ has variance $\sigma^2T+T^2\tau^2+T^2\sigma^2/n$; divide by $\sigma^2T$. For the moment identity, $m_f-m_p=\delta+(m_f-\mu-\delta)-(m_p-\mu)$, a sum of three independent terms with variances $\tau^2$, $\sigma^2/T$ and $\sigma^2/n$.
+\end{proof}
+The drift term is divided by $\sigma^2$, so a given wobble in the mean hurts low-volatility assets most. Bills and bonds look safe because their measured volatility is low, yet their real mean moves with inflation regimes, so their promises should be the most overconfident. Section~\ref{sec:assets} confirms this ordering.
+
+%======================================================================
+\section{Data and methods}
+%======================================================================
+\paragraph{Data.} We use the Jord\`a--Schularick--Taylor Macrohistory Database, release 6 \citep{jorda2017macrofinancial,jorda2019rate}: annual total returns on equities, government bonds and bills, and CPI, for 18 advanced economies over 1870--2020. We compute real log returns. For each country we use the longest gap-free run of the required series and keep countries with at least 40 years, which leaves 16 countries with equity data. For India we use the OECD share-price index (FRED \texttt{SPASTT01INM661N}, December values, 1957--2024), add an assumed dividend yield of 1.5\% (1\% and 2\% as sensitivity), and deflate by CPI (FRED \texttt{INDCPIALLMINMEI}).
+
+\paragraph{Plans.} Each country-year is a plan start. We use estimation windows $n\in\{10,20,30\}$ and an expanding window (all history to date, at least 10 years), horizons $T\in\{10,20,30\}$, and both lump-sum and annual SIP plans. This gives 1{,}000--1{,}900 equity plans per configuration.
+
+\paragraph{Planners.} \emph{Plug-in}: normal with $(\muh,\sigh)$. \emph{Predictive}: Corollary~\ref{cor:pred}; for SIPs, Monte Carlo from the posterior under $\pi\propto1/\sigma$ (4{,}000 paths, common random numbers). \emph{Drift-aware}: Proposition~\ref{prop:drift} with $\tau^2$ estimated \emph{in real time}: for a plan starting in year $s$, we use all plans, from all countries, that had finished by $s-1$. \emph{Recalibrated}: the predictive PIT mapped through the empirical distribution of the PITs of all plans finished by $s-1$, using split-conformal order statistics \citep{vovk2005algorithmic,angelopoulos2023conformal}. Both real-time methods need at least 100 finished predecessors, which defines a ``real-time sample''. We report every method on it so that the comparisons are like for like.
+
+\paragraph{Inference.} Plans overlap in time and are correlated across countries, which is the main statistical difficulty. For each statistic we compute two 95\% bootstrap intervals and report their union: a country-cluster bootstrap \citep{cameron2008bootstrap}, and a moving-block bootstrap over calendar start years with block length $T$, which resamples all countries' plans in a year jointly so that cross-country dependence is kept \citep{kunsch1989jackknife}. These intervals are conservative but probably still too narrow, since a 150-year history holds only about $150/T$ independent horizons. The exact laws are what carry the quantitative claims; the history tests whether they matter in practice.
+
+%======================================================================
+\section{Results}
+%======================================================================
+\subsection{E1: the laws hold exactly in simulation}
+Table~\ref{tab:sim} and Figure~\ref{fig:theory} use i.i.d.\ normal returns with $\mu=0.05$ and $\sigma=0.18$ (100{,}000 lump-sum and 6{,}000 SIP plans per cell). The lump-sum law matches simulation to within 0.003 everywhere. The first-order SIP law (Proposition~\ref{prop:duration}) matches to within 0.01, and the SIP $\kappa$ is 5--12\% below the lump-sum value, as Cauchy--Schwarz requires. The predictive correction delivers 0.89--0.90 for SIPs (for which it is not exact in theory) and exactly 0.90 for lump sums. The selection law matches simulation to three decimals for every $K$ (Figure~\ref{fig:theory}b). It depends on $T/n$ alone: at $T/n=1$, the best of 2, 5 and 50 candidates turns ``90\%'' into 0.70, 0.54 and 0.19.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{../figures/fig1_theory.pdf}
+\caption{\textbf{Theory versus simulation.} (a) Realised success of plug-in promises against $T/n$ (lump sum) or the effective $\kappa-1$ (SIP; Proposition~\ref{prop:duration}). Lines are the known-$\sigma$ law; dots are simulations with $\sigma$ estimated, which sit slightly lower for $n=10$ as the $t$ correction predicts. (b) Promise of 90\% for the best of $K$ equal candidates (Proposition~\ref{prop:select}); lines are the exact law, circles simulation.}
+\label{fig:theory}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{\textbf{E1: realised success of promises stated at 90\%, theory versus simulation} (i.i.d.\ normal, $\mu=0.05$, $\sigma=0.18$). ``Predictive'' is the corrected planner of Corollary~\ref{cor:pred}.}
+\label{tab:sim}
+\input{tables/sim.tex}
+\end{table}
+
+\subsection{E2: plug-in promises fail on real equity history}
+Table~\ref{tab:hist} reports the realised success of equity lump-sum promises stated at 90\%. Over the full sample, plug-in promises succeed on 65--83\% of plans, and the intervals exclude 0.90 in most cells. The gap widens with $T/n$ as the law predicts: at $n=10$ it falls from 0.74 to 0.65 as $T$ goes from 10 to 30. History is somewhat worse than the i.i.d.\ law: the law predicts 0.81 for $n=T=20$ and history gives 0.76.
+
+Using all available history (an expanding window) does \emph{not} solve the problem. For $T=30$, the expanding-window plug-in succeeds on only 69\% of plans, because more data spans more regimes. The predictive correction lifts the full sample to 0.81--0.86. On the real-time sample, the drift-aware predictive reaches 0.86--0.95.
+
+Calibration across all levels (Table~\ref{tab:calerr}; mean absolute error over stated levels 5\%--95\%) shows the same ranking. For short windows the predictive and drift corrections cut the error by about two thirds (0.10 to 0.03 at $n=10$). For long windows little is gained, because the remaining error is a shift in \emph{location} rather than spread. In the real-time sample, which is dominated by post-war plans, even promises stated at 50\% succeed on 58--68\% of plans when $n=30$, because the post-war decades outperformed the decades before them. No spread correction can fix an error in the centre; Figure~\ref{fig:rel} shows both effects. SIP results (Appendix Table~\ref{tab:sip}) are slightly milder, consistent with $\kappa_{\rm SIP}<\kappa_{\rm lump}$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{../figures/fig2_reliability.pdf}
+\caption{\textbf{E2: reliability of equity lump-sum promises}, real-time sample, $n=20$. Plug-in promises are too extreme at both ends; the predictive and drift-aware planners lie close to the diagonal in the upper tail. The remaining upward shift at long horizons is the post-war location effect.}
+\label{fig:rel}
+\end{figure}
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{\textbf{E2: realised success of equity lump-sum promises stated at 90\%}, 16 countries, 1871--2020. Brackets: union of country-cluster and calendar-block bootstrap 95\% intervals. ``all'' = expanding window. The real-time sample contains plans with at least 100 finished predecessors (all countries), which the drift and recalibration estimates require.}
+\label{tab:hist}
+\input{tables/hist_lump.tex}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{\textbf{E2: mean absolute calibration error} over stated levels 0.05--0.95, real-time sample, averaged over $T\in\{10,20,30\}$.}
+\label{tab:calerr}
+\input{tables/calerr.tex}
+\end{table}
+
+\paragraph{History-based recalibration fails.} Conformal recalibration has a finite-sample guarantee under exchangeability, and it is the natural fix to try: learn the calibration map from plans that have finished. On this data it over-corrects badly. Its ``90\%'' succeeds on 90--100\% of plans, and its ``50\%'' on 54--88\% (Table~\ref{tab:hist}). The calibration pool for post-war plans is dominated by plans that lived through 1914--1945, so it imports a disaster-era distribution into a boom era. This is the familiar failure of exchangeability under distribution shift \citep{barber2023conformal}. For goal planning it means that ``learning from history'' is not automatically honest: which history you learn from decides the answer.
+
+\subsection{E3: the safest-looking assets carry the most overconfident promises}\label{sec:assets}
+Proposition~\ref{prop:drift} predicts that overconfidence rises as $\tau^2/\sigma^2$ rises. Table~\ref{tab:assets} and Figure~\ref{fig:assets} repeat E2 ($n=20$, lump sums, real-time sample) for equities, a 60/40 portfolio, government bonds and bills. The full-sample drift estimate $\hat\tau$ is close to zero for equities at long horizons, where mean reversion offsets drift, but is comparable to $\sigma$ for bonds and bills, whose real returns follow inflation regimes. The implied $\kappa$ at $T=20$ is 2.1 for equities, 3.2 for 60/40, 8.0 for bonds and 20 for bills. Realised success of plug-in ``90\%'' promises falls in the same order: 0.83, 0.82, 0.77 and 0.74. At $T=10$, bills reach only 0.64, close to the 0.62 that the drift law predicts. The parameter-uncertainty correction alone helps bonds and bills only partly (0.77 to 0.85 and 0.74 to 0.79 at $T=20$). At $T=20$ the drift-aware predictive restores 0.92--0.98 for every asset. Excluding Germany, whose 1923 hyperinflation produces a real bond log return of $-20.7$, changes $\hat\tau$ by at most 0.002.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\textwidth]{../figures/fig3_assets.pdf}
+\caption{\textbf{E3: realised success of promises stated at 90\%, by asset class} ($n=20$, $T=20$, real-time sample; bars are bootstrap 95\% intervals). Black ticks: the plug-in success predicted by the drift law with full-sample $\hat\tau$.}
+\label{fig:assets}
+\end{figure}
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{\textbf{E3: calibration by asset class}, lump sums, $n=20$, realised success at stated 90\%. $\hat\sigma$: median window volatility; $\hat\tau$: full-sample drift; $\kappa=1+T/n+T\hat\tau^2/\hat\sigma^2$.}
+\label{tab:assets}
+\input{tables/assets.tex}
+\end{table}
+
+\subsection{E4: optimised goal plans make promises nearly uninformative}
+Goal-based tools choose the allocation as well as state the probability. For each country, start year and target real growth rate $g\in\{0,0.5,\dots,6.5\}\%$ per year (lump sum, $n=20$), the \emph{optimised} tool chooses the equity share $e\in\{0,0.1,\dots,1\}$ (the remainder in bonds, rebalanced annually) that maximises the plug-in promise, and states it. The \emph{fixed} tool holds 60/40 and states its plug-in promise. Figure~\ref{fig:opt} and Table~\ref{tab:opt} bin plans by stated probability.
+
+The reliability curve is almost flat. Whether the stated probability is 60\% or 99.8\%, the realised success rate is 50--65\%. Plans stated at 0.90--0.99 succeed on 56--66\% of plans across horizons, and plans stated above 0.99 on 42--74\% (42--55\% for $T\ge20$). Optimising costs a further 2--7 points against the fixed 60/40 rule, the curse of Proposition~\ref{prop:select} with a small effective $K$, because neighbouring portfolios are highly correlated. The bigger effect is the drift channel of E3: the highest promises are made for bond-heavy portfolios, estimated from calm windows such as the gold-standard years before 1914, and these were then hit by inflation. The finding is robust. Excluding Germany leaves it essentially unchanged. Restricting to plans started after 1945 outside Germany, Japan and Italy still gives only 0.73--0.86 for promises of 0.90--0.99. Stating predictive rather than plug-in probabilities does not repair the optimised tool (\texttt{results/e4\_robust.csv}), because the correction preserves the ranking and so leaves the curse intact.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.5\textwidth]{../figures/fig4_optimizer.pdf}
+\caption{\textbf{E4: reliability of stock/bond goal plans} ($n=20$, $T=20$), plug-in promises binned by stated probability; bars are bootstrap 95\% intervals. A calibrated tool would lie on the dashed diagonal.}
+\label{fig:opt}
+\end{figure}
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{\textbf{E4: realised success of high plug-in promises in stock/bond goal plans}, $n=20$. ``Optimised'' chooses the equity share that maximises the stated probability.}
+\label{tab:opt}
+\input{tables/optimizer.tex}
+\end{table}
+
+\subsection{E5: the behaviour gap}
+Every promise above assumes the saver keeps paying. Monthly SIP stoppage data from the Association of Mutual Funds in India show that discontinuations exceeded new registrations in several months of 2025 and 2026, including months that followed market declines \citep{bt2025sip}. These are aggregate counts that do not identify a causal response, so we treat behaviour as a sensitivity analysis. Starting from the honest (predictive) equity SIP promise ($n=20$), after each year with a real equity return below $-15\%$ (16\% of years) the saver quits permanently with probability $h$. In a ``pause'' variant the saver skips the next two instalments instead. In a ``random'' variant the saver quits at random times, matched to the same expected number of quit events (Table~\ref{tab:beh}, Figure~\ref{fig:beh}).
+
+With $h=0.25$, honest ``90\%'' promises succeed on 72\% of 10-year plans and 65\% of 20-year plans. Quitting after a crash costs 1--4 points more than quitting at random, because it skips the cheapest instalments. Pausing is far less damaging than stopping: 0.82 against 0.65 at $T=20$. The practical point is that a statistically honest promise is honest only about the market. A planning tool that does not model its user's behaviour overstates success even with the estimation fixed.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.5\textwidth]{../figures/fig5_behaviour.pdf}
+\caption{\textbf{E5: honest SIP promises of 90\% when savers quit after crashes} ($n=20$, $T=20$).}
+\label{fig:beh}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{\textbf{E5: realised success of predictive SIP promises stated at 90\%} under contribution behaviour.}
+\label{tab:beh}
+\input{tables/behaviour.tex}
+\end{table}
+
+\subsection{E6: India}
+Indian real equity returns over 1958--2024 average 4.4\% a year in log terms with a volatility of 25\%, against 18--19\% for the 16-country panel. A single country's 67 years contain only about three non-overlapping 20-year horizons, so we cannot test calibration on India alone. Replaying the planners on India (28--38 overlapping plans starting 1978--2015) gives realised rates of 0.91--1.00 for plug-in ``90\%'' promises. This reflects the same location effect as the post-war West: estimates from the low-return pre-liberalisation era were followed by the post-1991 boom. We therefore use India to apply the results rather than test them.
+
+\paragraph{How much more to save.} Table~\ref{tab:india} applies the drift-aware law with Indian volatility and the 16-country equity $\hat\tau$. With 20 years of data, a plug-in ``90\%'' promise for a 20-year goal is really 81\%. An honest 90\% plan needs a goal half as large, or about twice the savings for the same goal. With the full 67-year history, the extra saving falls to 27\%.
+
+\paragraph{The ``12\% calculator''.} Many Indian SIP calculators project at a fixed 12\% nominal return, which amounts to a promise of certainty. Over the 48--58 historical annual-SIP windows, the internal rate of return reached 12\% in 64\%, 72\% and 81\% of 10-, 15- and 20-year windows (59--81\% across dividend assumptions). The 10th-percentile IRR was 0.5--6.5\%.
+
+\begin{table}[t]\centering\small
+\caption{\textbf{E6: honest 90\% goals for an Indian saver} (lump sum; $\sigma=0.25$; drift from the 16-country equity estimate). Third column: realised success of a plug-in ``90\%''. Fourth: honest goal relative to the plug-in goal. Fifth: extra saving needed to reach the plug-in goal with an honest 90\%.}
+\label{tab:india}
+\input{tables/india_arith.tex}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{\textbf{E6: the 12\% SIP calculator against Indian history}, annual SIP, nominal, 1.5\% dividend yield (range over 1--2\% in parentheses).}
+\label{tab:calc}
+\input{tables/india_calc.tex}
+\end{table}
+
+%======================================================================
+\section{Discussion}
+%======================================================================
+\paragraph{What a planning tool should do.} The results suggest five simple rules.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Replace plug-in Monte Carlo by a predictive one: draw $(\mu,\sigma)$ from their posterior on each path. This costs nothing computationally and removes most of the equity overconfidence when the estimation window is short.
+\item Add a drift term for every asset class, estimated from long cross-country histories. This matters most for bonds, bills and cash-like goals, where the plug-in error is largest.
+\item Do not choose allocations by maximising an estimated success probability. Fix the allocation by a rule that does not use $\muh$ (risk profile, glide path), and then state its honest probability.
+\item Report promises in coarse buckets and show them next to the plan's sensitivity to stopping contributions.
+\item Audit calibration continuously on the tool's own users, keeping in mind that a pool drawn from one era can mislead in the next (E2).
+\end{enumerate}
+
+\paragraph{Why practitioners have not noticed.} A single saver sees one outcome, and a tool's track record covers one market path. Overconfidence at 90\% shows up only across many independent horizons, which no single firm has. The cross-country panel is what makes the error visible.
+
+\paragraph{Limitations.} Returns are annual, real and gross of fees and taxes. We ignore decumulation, where the same logic applies to sustainable-withdrawal promises \citep{bengen1994determining,milevsky2005sustainable}. The JST countries are survivors: markets that lost everything (Russia 1917, China 1949) are absent, so history overstates success and our estimates of overconfidence are conservative \citep{anarkulova2022stocks}. Overlapping plans limit the effective sample size, and our bootstrap intervals are approximate. The behaviour model is a sensitivity analysis, not an estimate. The India series is a price index with an assumed dividend yield.
+
+%======================================================================
+\section{Related work}
+%======================================================================
+\emph{Estimation risk and the long run.} \citet{blume1974unbiased} and \citet{jacquier2003geometric,jacquier2005optimal} derive unbiased long-horizon wealth forecasts when the mean is estimated, and \citet{pastor2012stocks} show that parameter uncertainty raises long-horizon predictive variance. \citet{barberis2000investing}, \citet{klein1976effect} and \citet{kan2007optimal} study allocation under estimation risk. We turn these ideas into calibration laws for the probability statements that tools display, and test them. \emph{Long-run evidence.} \citet{dimson2002triumph}, \citet{jorda2019rate} and \citet{anarkulova2022stocks} document long-run returns across countries, and \citet{barro2006rare} documents disasters. \emph{Optimiser's curse.} \citet{michaud1989markowitz} and \citet{smith2006optimizer}. \emph{Forecast calibration.} \citet{dawid1984present} and \citet{gneiting2007probabilistic}; for exact predictive calibration in location-scale models, \citet{lawless2005frequentist}; for conformal methods, \citet{vovk2005algorithmic}, \citet{angelopoulos2023conformal} and \citet{barber2023conformal}. \emph{Planning practice.} \citet{bengen1994determining} and \citet{milevsky2005sustainable} on withdrawal rules; \citet{kitcesmonte} on practitioner evidence that Monte Carlo planning results miss realised outcomes.
+
+\section{Conclusion}
+A probability shown to a saver is a forecast and should be judged like one. Plug-in promises are overconfident by an amount that can be computed exactly: it is set by the ratio of horizon to data, and it grows when a tool optimises and when means drift. Real history agrees in sign, order and roughly in size. The worst promises are the most reassuring ones, those for safe-looking portfolios chosen by optimisation. The fixes are cheap. A planner that states honest probabilities will show lower numbers than its competitors, and those numbers will be the true ones.
+
+\paragraph{Code and data.} All code, results and the scripts that produce every table and figure are at \url{https://github.com/shloksobti/calibrated-promises}. The JST data are available from \url{https://www.macrohistory.net/database/} (CC BY-NC-SA) and the Indian series from FRED.
+
+\paragraph{Disclosure.} The author is the founder of Invsify Technologies, which offers investment advisory and goal-planning services in India. No external funding was received.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{SIP results}
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{\textbf{Realised success of equity SIP promises stated at 90\%} (as Table~\ref{tab:hist}).}
+\label{tab:sip}
+\input{tables/hist_sip.tex}
+\end{table}
+
+\end{document}

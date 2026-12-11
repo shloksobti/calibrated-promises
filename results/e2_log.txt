@@ -1,0 +1,145 @@
+{'Australia': (1871, 2020), 'Belgium': (1871, 2020), 'Denmark': (1873, 2020), 'Finland': (1896, 2020), 'France': (1871, 2020), 'Germany': (1871, 2020), 'Italy': (1871, 2020), 'Japan': (1948, 2020), 'Netherlands': (1900, 2020), 'Norway': (1881, 2020), 'Portugal': (1871, 2020), 'Spain': (1900, 2020), 'Sweden': (1871, 2020), 'Switzerland': (1900, 2020), 'UK': (1871, 2020), 'USA': (1872, 2020)}
+lump n=10  T=10 plugin full   N=1894 hit50=0.46 hit90=0.74 [0.63,0.83] hit95=0.81 cal_err=0.079
+lump n=10  T=10 plugin common N=1687 hit50=0.47 hit90=0.74 [0.63,0.84] hit95=0.80 cal_err=0.077
+lump n=10  T=10 pred   full   N=1894 hit50=0.46 hit90=0.84 [0.74,0.91] hit95=0.89 cal_err=0.039
+lump n=10  T=10 pred   common N=1687 hit50=0.47 hit90=0.83 [0.73,0.91] hit95=0.88 cal_err=0.036
+lump n=10  T=10 drift  common N=1687 hit50=0.47 hit90=0.86 [0.75,0.93] hit95=0.90 cal_err=0.033
+lump n=10  T=10 recal  common N=1687 hit50=0.54 hit90=0.91 [0.80,0.98] hit95=0.93 cal_err=nan
+lump n=10  T=20 plugin full   N=1734 hit50=0.44 hit90=0.67 [0.55,0.78] hit95=0.72 cal_err=0.120
+lump n=10  T=20 plugin common N=1409 hit50=0.49 hit90=0.72 [0.66,0.83] hit95=0.77 cal_err=0.108
+lump n=10  T=20 pred   full   N=1734 hit50=0.44 hit90=0.81 [0.69,0.89] hit95=0.88 cal_err=0.052
+lump n=10  T=20 pred   common N=1409 hit50=0.49 hit90=0.85 [0.81,0.92] hit95=0.91 cal_err=0.027
+lump n=10  T=20 drift  common N=1409 hit50=0.49 hit90=0.88 [0.84,0.95] hit95=0.92 cal_err=0.016
+lump n=10  T=20 recal  common N=1409 hit50=0.62 hit90=0.95 [0.91,0.99] hit95=0.96 cal_err=nan
+lump n=10  T=30 plugin full   N=1574 hit50=0.44 hit90=0.65 [0.51,0.75] hit95=0.70 cal_err=0.131
+lump n=10  T=30 plugin common N=1099 hit50=0.55 hit90=0.76 [0.68,0.79] hit95=0.80 cal_err=0.120
+lump n=10  T=30 pred   full   N=1574 hit50=0.44 hit90=0.83 [0.70,0.91] hit95=0.87 cal_err=0.048
+lump n=10  T=30 pred   common N=1099 hit50=0.55 hit90=0.91 [0.88,0.94] hit95=0.94 cal_err=0.030
+lump n=10  T=30 drift  common N=1099 hit50=0.55 hit90=0.93 [0.89,0.95] hit95=0.95 cal_err=0.031
+lump n=10  T=30 recal  common N=1099 hit50=0.77 hit90=0.99 [0.97,1.00] hit95=1.00 cal_err=nan
+lump n=20  T=10 plugin full   N=1734 hit50=0.51 hit90=0.80 [0.66,0.88] hit95=0.85 cal_err=0.054
+lump n=20  T=10 plugin common N=1527 hit50=0.54 hit90=0.81 [0.73,0.91] hit95=0.86 cal_err=0.059
+lump n=20  T=10 pred   full   N=1734 hit50=0.51 hit90=0.85 [0.73,0.92] hit95=0.90 cal_err=0.019
+lump n=20  T=10 pred   common N=1527 hit50=0.54 hit90=0.86 [0.81,0.94] hit95=0.91 cal_err=0.025
+lump n=20  T=10 drift  common N=1527 hit50=0.54 hit90=0.88 [0.83,0.96] hit95=0.92 cal_err=0.013
+lump n=20  T=10 recal  common N=1527 hit50=0.56 hit90=0.93 [0.90,0.99] hit95=0.96 cal_err=nan
+lump n=20  T=20 plugin full   N=1574 hit50=0.50 hit90=0.76 [0.61,0.88] hit95=0.80 cal_err=0.068
+lump n=20  T=20 plugin common N=1249 hit50=0.58 hit90=0.85 [0.80,0.91] hit95=0.89 cal_err=0.072
+lump n=20  T=20 pred   full   N=1574 hit50=0.50 hit90=0.82 [0.67,0.92] hit95=0.87 cal_err=0.024
+lump n=20  T=20 pred   common N=1249 hit50=0.58 hit90=0.90 [0.87,0.94] hit95=0.94 cal_err=0.042
+lump n=20  T=20 drift  common N=1249 hit50=0.58 hit90=0.92 [0.88,0.96] hit95=0.96 cal_err=0.042
+lump n=20  T=20 recal  common N=1249 hit50=0.72 hit90=0.99 [0.97,1.00] hit95=1.00 cal_err=nan
+lump n=20  T=30 plugin full   N=1414 hit50=0.52 hit90=0.74 [0.60,0.85] hit95=0.78 cal_err=0.082
+lump n=20  T=30 plugin common N= 939 hit50=0.62 hit90=0.86 [0.78,0.92] hit95=0.88 cal_err=0.105
+lump n=20  T=30 pred   full   N=1414 hit50=0.52 hit90=0.82 [0.70,0.93] hit95=0.86 cal_err=0.026
+lump n=20  T=30 pred   common N= 939 hit50=0.62 hit90=0.92 [0.86,0.97] hit95=0.95 cal_err=0.068
+lump n=20  T=30 drift  common N= 939 hit50=0.62 hit90=0.95 [0.89,0.99] hit95=0.97 cal_err=0.072
+lump n=20  T=30 recal  common N= 939 hit50=0.87 hit90=0.99 [0.98,1.00] hit95=1.00 cal_err=nan
+lump n=30  T=10 plugin full   N=1574 hit50=0.53 hit90=0.83 [0.72,0.92] hit95=0.87 cal_err=0.034
+lump n=30  T=10 plugin common N=1367 hit50=0.58 hit90=0.90 [0.84,0.94] hit95=0.94 cal_err=0.048
+lump n=30  T=10 pred   full   N=1574 hit50=0.53 hit90=0.86 [0.75,0.94] hit95=0.90 cal_err=0.015
+lump n=30  T=10 pred   common N=1367 hit50=0.58 hit90=0.93 [0.88,0.96] hit95=0.96 cal_err=0.043
+lump n=30  T=10 drift  common N=1367 hit50=0.58 hit90=0.94 [0.90,0.97] hit95=0.97 cal_err=0.052
+lump n=30  T=10 recal  common N=1367 hit50=0.63 hit90=0.99 [0.96,1.00] hit95=0.99 cal_err=nan
+lump n=30  T=20 plugin full   N=1414 hit50=0.55 hit90=0.81 [0.72,0.92] hit95=0.85 cal_err=0.053
+lump n=30  T=20 plugin common N=1089 hit50=0.62 hit90=0.89 [0.83,0.94] hit95=0.93 cal_err=0.078
+lump n=30  T=20 pred   full   N=1414 hit50=0.55 hit90=0.86 [0.77,0.95] hit95=0.88 cal_err=0.028
+lump n=30  T=20 pred   common N=1089 hit50=0.62 hit90=0.93 [0.89,0.97] hit95=0.96 cal_err=0.066
+lump n=30  T=20 drift  common N=1089 hit50=0.62 hit90=0.95 [0.90,0.98] hit95=0.97 cal_err=0.073
+lump n=30  T=20 recal  common N=1089 hit50=0.75 hit90=0.99 [0.97,1.00] hit95=1.00 cal_err=nan
+lump n=30  T=30 plugin full   N=1254 hit50=0.59 hit90=0.80 [0.69,0.90] hit95=0.82 cal_err=0.077
+lump n=30  T=30 plugin common N= 779 hit50=0.68 hit90=0.91 [0.83,0.96] hit95=0.92 cal_err=0.120
+lump n=30  T=30 pred   full   N=1254 hit50=0.59 hit90=0.83 [0.74,0.93] hit95=0.87 cal_err=0.043
+lump n=30  T=30 pred   common N= 779 hit50=0.68 hit90=0.93 [0.86,0.98] hit95=0.95 cal_err=0.094
+lump n=30  T=30 drift  common N= 779 hit50=0.68 hit90=0.95 [0.88,1.00] hit95=0.97 cal_err=0.094
+lump n=30  T=30 recal  common N= 779 hit50=0.88 hit90=1.00 [0.99,1.00] hit95=1.00 cal_err=nan
+lump n=exp T=10 plugin full   N=1894 hit50=0.47 hit90=0.81 [0.69,0.89] hit95=0.86 cal_err=0.045
+lump n=exp T=10 plugin common N=1687 hit50=0.49 hit90=0.81 [0.68,0.90] hit95=0.85 cal_err=0.043
+lump n=exp T=10 pred   full   N=1894 hit50=0.47 hit90=0.83 [0.71,0.91] hit95=0.88 cal_err=0.031
+lump n=exp T=10 pred   common N=1687 hit50=0.49 hit90=0.83 [0.69,0.91] hit95=0.87 cal_err=0.031
+lump n=exp T=10 drift  common N=1687 hit50=0.49 hit90=0.87 [0.73,0.95] hit95=0.89 cal_err=0.020
+lump n=exp T=10 recal  common N=1687 hit50=0.61 hit90=0.90 [0.76,0.98] hit95=0.91 cal_err=nan
+lump n=exp T=20 plugin full   N=1734 hit50=0.46 hit90=0.75 [0.54,0.87] hit95=0.80 cal_err=0.066
+lump n=exp T=20 plugin common N=1409 hit50=0.54 hit90=0.82 [0.75,0.91] hit95=0.86 cal_err=0.052
+lump n=exp T=20 pred   full   N=1734 hit50=0.46 hit90=0.81 [0.62,0.90] hit95=0.85 cal_err=0.047
+lump n=exp T=20 pred   common N=1409 hit50=0.54 hit90=0.86 [0.79,0.93] hit95=0.90 cal_err=0.033
+lump n=exp T=20 drift  common N=1409 hit50=0.54 hit90=0.89 [0.83,0.95] hit95=0.93 cal_err=0.025
+lump n=exp T=20 recal  common N=1409 hit50=0.75 hit90=0.94 [0.90,0.99] hit95=0.95 cal_err=nan
+lump n=exp T=30 plugin full   N=1574 hit50=0.47 hit90=0.69 [0.45,0.84] hit95=0.73 cal_err=0.082
+lump n=exp T=30 plugin common N=1099 hit50=0.63 hit90=0.85 [0.75,0.94] hit95=0.88 cal_err=0.087
+lump n=exp T=30 pred   full   N=1574 hit50=0.47 hit90=0.75 [0.54,0.87] hit95=0.82 cal_err=0.060
+lump n=exp T=30 pred   common N=1099 hit50=0.63 hit90=0.88 [0.79,0.96] hit95=0.92 cal_err=0.068
+lump n=exp T=30 drift  common N=1099 hit50=0.63 hit90=0.94 [0.87,0.99] hit95=0.96 cal_err=0.069
+lump n=exp T=30 recal  common N=1099 hit50=0.87 hit90=0.98 [0.96,1.00] hit95=0.99 cal_err=nan
+sip  n=10  T=10 plugin full   N=1894 hit50=0.47 hit90=0.78 [0.68,0.87] hit95=0.83 cal_err=0.066
+sip  n=10  T=10 plugin common N=1687 hit50=0.48 hit90=0.78 [0.67,0.88] hit95=0.83 cal_err=0.065
+sip  n=10  T=10 pred   full   N=1894 hit50=0.47 hit90=0.86 [0.77,0.92] hit95=0.89 cal_err=0.027
+sip  n=10  T=10 pred   common N=1687 hit50=0.48 hit90=0.85 [0.75,0.93] hit95=0.89 cal_err=0.023
+sip  n=10  T=10 drift  common N=1687 hit50=0.48 hit90=0.87 [0.77,0.94] hit95=0.90 cal_err=0.019
+sip  n=10  T=10 recal  common N=1687 hit50=0.55 hit90=0.91 [0.81,0.98] hit95=0.94 cal_err=nan
+sip  n=10  T=20 plugin full   N=1734 hit50=0.46 hit90=0.72 [0.61,0.84] hit95=0.77 cal_err=0.104
+sip  n=10  T=20 plugin common N=1409 hit50=0.52 hit90=0.77 [0.70,0.87] hit95=0.81 cal_err=0.101
+sip  n=10  T=20 pred   full   N=1734 hit50=0.46 hit90=0.83 [0.72,0.90] hit95=0.89 cal_err=0.042
+sip  n=10  T=20 pred   common N=1409 hit50=0.51 hit90=0.87 [0.81,0.93] hit95=0.93 cal_err=0.029
+sip  n=10  T=20 drift  common N=1409 hit50=0.51 hit90=0.89 [0.83,0.95] hit95=0.94 cal_err=0.018
+sip  n=10  T=20 recal  common N=1409 hit50=0.61 hit90=0.96 [0.94,0.99] hit95=0.98 cal_err=nan
+sip  n=10  T=30 plugin full   N=1574 hit50=0.46 hit90=0.70 [0.57,0.81] hit95=0.76 cal_err=0.107
+sip  n=10  T=30 plugin common N=1099 hit50=0.55 hit90=0.79 [0.73,0.84] hit95=0.85 cal_err=0.094
+sip  n=10  T=30 pred   full   N=1574 hit50=0.46 hit90=0.84 [0.73,0.93] hit95=0.89 cal_err=0.034
+sip  n=10  T=30 pred   common N=1099 hit50=0.54 hit90=0.92 [0.89,0.95] hit95=0.95 cal_err=0.030
+sip  n=10  T=30 drift  common N=1099 hit50=0.54 hit90=0.94 [0.91,0.96] hit95=0.96 cal_err=0.032
+sip  n=10  T=30 recal  common N=1099 hit50=0.77 hit90=0.99 [0.98,1.00] hit95=1.00 cal_err=nan
+sip  n=20  T=10 plugin full   N=1734 hit50=0.49 hit90=0.83 [0.71,0.90] hit95=0.88 cal_err=0.040
+sip  n=20  T=10 plugin common N=1527 hit50=0.53 hit90=0.84 [0.78,0.93] hit95=0.90 cal_err=0.046
+sip  n=20  T=10 pred   full   N=1734 hit50=0.49 hit90=0.87 [0.76,0.93] hit95=0.91 cal_err=0.013
+sip  n=20  T=10 pred   common N=1527 hit50=0.52 hit90=0.89 [0.85,0.95] hit95=0.92 cal_err=0.025
+sip  n=20  T=10 drift  common N=1527 hit50=0.52 hit90=0.91 [0.88,0.96] hit95=0.94 cal_err=0.021
+sip  n=20  T=10 recal  common N=1527 hit50=0.57 hit90=0.94 [0.92,0.99] hit95=0.96 cal_err=nan
+sip  n=20  T=20 plugin full   N=1574 hit50=0.51 hit90=0.81 [0.69,0.92] hit95=0.84 cal_err=0.047
+sip  n=20  T=20 plugin common N=1249 hit50=0.58 hit90=0.88 [0.83,0.94] hit95=0.91 cal_err=0.057
+sip  n=20  T=20 pred   full   N=1574 hit50=0.51 hit90=0.85 [0.73,0.94] hit95=0.89 cal_err=0.018
+sip  n=20  T=20 pred   common N=1249 hit50=0.58 hit90=0.92 [0.88,0.95] hit95=0.95 cal_err=0.040
+sip  n=20  T=20 drift  common N=1249 hit50=0.58 hit90=0.93 [0.88,0.97] hit95=0.97 cal_err=0.046
+sip  n=20  T=20 recal  common N=1249 hit50=0.68 hit90=0.99 [0.98,1.00] hit95=1.00 cal_err=nan
+sip  n=20  T=30 plugin full   N=1414 hit50=0.56 hit90=0.79 [0.68,0.90] hit95=0.83 cal_err=0.069
+sip  n=20  T=30 plugin common N= 939 hit50=0.64 hit90=0.90 [0.84,0.96] hit95=0.93 cal_err=0.104
+sip  n=20  T=30 pred   full   N=1414 hit50=0.55 hit90=0.85 [0.75,0.95] hit95=0.90 cal_err=0.031
+sip  n=20  T=30 pred   common N= 939 hit50=0.64 hit90=0.95 [0.90,0.99] hit95=0.97 cal_err=0.079
+sip  n=20  T=30 drift  common N= 939 hit50=0.64 hit90=0.96 [0.92,0.99] hit95=0.98 cal_err=0.085
+sip  n=20  T=30 recal  common N= 939 hit50=0.87 hit90=1.00 [0.99,1.00] hit95=1.00 cal_err=nan
+sip  n=30  T=10 plugin full   N=1574 hit50=0.51 hit90=0.86 [0.76,0.94] hit95=0.89 cal_err=0.024
+sip  n=30  T=10 plugin common N=1367 hit50=0.55 hit90=0.92 [0.87,0.95] hit95=0.95 cal_err=0.046
+sip  n=30  T=10 pred   full   N=1574 hit50=0.51 hit90=0.88 [0.78,0.95] hit95=0.91 cal_err=0.016
+sip  n=30  T=10 pred   common N=1367 hit50=0.54 hit90=0.93 [0.89,0.96] hit95=0.96 cal_err=0.044
+sip  n=30  T=10 drift  common N=1367 hit50=0.54 hit90=0.95 [0.91,0.97] hit95=0.97 cal_err=0.050
+sip  n=30  T=10 recal  common N=1367 hit50=0.61 hit90=0.98 [0.96,1.00] hit95=0.99 cal_err=nan
+sip  n=30  T=20 plugin full   N=1414 hit50=0.57 hit90=0.86 [0.80,0.94] hit95=0.88 cal_err=0.047
+sip  n=30  T=20 plugin common N=1089 hit50=0.62 hit90=0.92 [0.86,0.96] hit95=0.94 cal_err=0.079
+sip  n=30  T=20 pred   full   N=1414 hit50=0.56 hit90=0.88 [0.82,0.95] hit95=0.90 cal_err=0.033
+sip  n=30  T=20 pred   common N=1089 hit50=0.62 hit90=0.94 [0.89,0.97] hit95=0.96 cal_err=0.068
+sip  n=30  T=20 drift  common N=1089 hit50=0.62 hit90=0.95 [0.90,0.98] hit95=0.97 cal_err=0.072
+sip  n=30  T=20 recal  common N=1089 hit50=0.68 hit90=0.99 [0.98,1.00] hit95=0.99 cal_err=nan
+sip  n=30  T=30 plugin full   N=1254 hit50=0.60 hit90=0.85 [0.79,0.94] hit95=0.88 cal_err=0.070
+sip  n=30  T=30 plugin common N= 779 hit50=0.67 hit90=0.92 [0.86,0.97] hit95=0.94 cal_err=0.118
+sip  n=30  T=30 pred   full   N=1254 hit50=0.59 hit90=0.88 [0.84,0.95] hit95=0.92 cal_err=0.046
+sip  n=30  T=30 pred   common N= 779 hit50=0.66 hit90=0.94 [0.89,0.98] hit95=0.97 cal_err=0.093
+sip  n=30  T=30 drift  common N= 779 hit50=0.66 hit90=0.97 [0.92,1.00] hit95=0.98 cal_err=0.094
+sip  n=30  T=30 recal  common N= 779 hit50=0.83 hit90=0.99 [0.98,1.00] hit95=1.00 cal_err=nan
+sip  n=exp T=10 plugin full   N=1894 hit50=0.48 hit90=0.84 [0.73,0.91] hit95=0.88 cal_err=0.034
+sip  n=exp T=10 plugin common N=1687 hit50=0.51 hit90=0.84 [0.73,0.92] hit95=0.88 cal_err=0.036
+sip  n=exp T=10 pred   full   N=1894 hit50=0.48 hit90=0.86 [0.75,0.92] hit95=0.90 cal_err=0.023
+sip  n=exp T=10 pred   common N=1687 hit50=0.50 hit90=0.85 [0.74,0.93] hit95=0.89 cal_err=0.027
+sip  n=exp T=10 drift  common N=1687 hit50=0.50 hit90=0.88 [0.77,0.96] hit95=0.91 cal_err=0.015
+sip  n=exp T=10 recal  common N=1687 hit50=0.62 hit90=0.90 [0.79,0.98] hit95=0.92 cal_err=nan
+sip  n=exp T=20 plugin full   N=1734 hit50=0.48 hit90=0.80 [0.63,0.90] hit95=0.85 cal_err=0.046
+sip  n=exp T=20 plugin common N=1409 hit50=0.56 hit90=0.87 [0.82,0.94] hit95=0.91 cal_err=0.052
+sip  n=exp T=20 pred   full   N=1734 hit50=0.48 hit90=0.84 [0.68,0.92] hit95=0.88 cal_err=0.028
+sip  n=exp T=20 pred   common N=1409 hit50=0.57 hit90=0.89 [0.84,0.95] hit95=0.93 cal_err=0.044
+sip  n=exp T=20 drift  common N=1409 hit50=0.56 hit90=0.92 [0.88,0.96] hit95=0.94 cal_err=0.038
+sip  n=exp T=20 recal  common N=1409 hit50=0.74 hit90=0.96 [0.94,1.00] hit95=0.97 cal_err=nan
+sip  n=exp T=30 plugin full   N=1574 hit50=0.48 hit90=0.73 [0.54,0.87] hit95=0.78 cal_err=0.068
+sip  n=exp T=30 plugin common N=1099 hit50=0.63 hit90=0.87 [0.78,0.95] hit95=0.91 cal_err=0.090
+sip  n=exp T=30 pred   full   N=1574 hit50=0.48 hit90=0.79 [0.62,0.91] hit95=0.85 cal_err=0.039
+sip  n=exp T=30 pred   common N=1099 hit50=0.63 hit90=0.90 [0.83,0.96] hit95=0.94 cal_err=0.072
+sip  n=exp T=30 drift  common N=1099 hit50=0.63 hit90=0.95 [0.91,0.99] hit95=0.98 cal_err=0.076
+sip  n=exp T=30 recal  common N=1099 hit50=0.89 hit90=0.99 [0.97,1.00] hit95=0.99 cal_err=nan
